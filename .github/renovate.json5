@@ -12,7 +12,6 @@
   dependencyDashboardTitle: "Renovate Dashboard 🤖",
   suppressNotifications: ["prIgnoreNotification"],
   minimumReleaseAge: "3 days",
-  automerge: true,
   rebaseWhen: "conflicted",
   commitBodyTable: true,
   "pre-commit": {
@@ -21,7 +20,14 @@
   packageRules: [
     {
       description: "Auto merge non-major updates",
-      matchUpdateTypes: ["minor", "patch"],
+      matchUpdateTypes: [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest",
+        "lockFileMaintenance",
+      ],
       automerge: true,
       automergeType: "pr",
     },
